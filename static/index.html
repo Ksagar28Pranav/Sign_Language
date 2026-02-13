@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign language recognition for the Deaf and Hard of Hearing — inclusive, accessible, and easy to use." />
+  <title>SignBridge — Sign Language Recognition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="SignBridge home">
+        <span class="logo-mark" aria-hidden="true">S</span>
+        <span>SignBridge</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#try-it">Try it</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <blockquote class="hero-quote" cite="https://www.nad.org">
+          Sign language is the noblest gift God has given to deaf people.
+        </blockquote>
+        <h1 class="hero-title">
+          <span class="hero-title-line">Sign language</span>
+          <span class="hero-title-line">at your fingertips</span>
+        </h1>
+        <p class="hero-subtitle">
+          For the Deaf and Hard of Hearing — recognise letters A–Z and numbers 0–9 in real time, with multiple languages and text-to-speech.
+        </p>
+        <a href="#try-it" class="btn btn-primary btn-hero">Start signing</a>
+      </div>
+      <div class="hero-shape" aria-hidden="true"></div>
+    </section>
+
+    <section id="about" class="section section-about">
+      <div class="container">
+        <h2 class="section-title">Why sign language matters</h2>
+        <p class="section-quote">Hands are the voice of the deaf.</p>
+        <div class="cards">
+          <article class="card card-1">
+            <div class="card-icon" aria-hidden="true"><span class="card-icon-text">I</span></div>
+            <h3>Inclusion</h3>
+            <p>Sign language is a full, natural language. Using it helps include Deaf and mute people in conversation, education, and work.</p>
+          </article>
+          <article class="card card-2">
+            <div class="card-icon" aria-hidden="true"><span class="card-icon-text">L</span></div>
+            <h3>Learning</h3>
+            <p>Families and friends can learn signs to communicate with loved ones. Kids can practise letters and numbers in a fun way.</p>
+          </article>
+          <article class="card card-3">
+            <div class="card-icon" aria-hidden="true"><span class="card-icon-text">V</span></div>
+            <h3>Voice</h3>
+            <p>See the sign you make, get it as text, and hear it spoken in English, Hindi, or Marathi with one click.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-how">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+          <li class="step"><span class="step-num" aria-hidden="true">1</span> Click <strong>“Open camera & sign”</strong> and allow camera access.</li>
+          <li class="step"><span class="step-num" aria-hidden="true">2</span> Show one or two hands in front of the camera — letters A–Z or numbers 0–9.</li>
+          <li class="step"><span class="step-num" aria-hidden="true">3</span> The recognised sign appears in the <strong>output box</strong> and can be spoken aloud.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="try-it" class="section section-try">
+      <div class="container">
+        <h2 class="section-title">Try it now</h2>
+        <p class="section-desc">Use good lighting and keep your hand(s) clearly in frame. Choose language and speak the result if you like.</p>
+        <p id="secure-warning" class="secure-warning hidden" role="alert">
+          Camera works only on a secure page. Run <code>python app.py</code> and open <strong>http://127.0.0.1:5000</strong> in this browser (do not open the HTML file directly).
+        </p>
+
+        <button type="button" id="btn-cam" class="btn btn-cam">
+          <span>Open camera and sign</span>
+        </button>
+
+        <div id="cam-section" class="cam-section hidden">
+          <div class="cam-row">
+            <div class="cam-wrap">
+              <video id="video" class="video" playsinline muted aria-label="Camera feed for sign language"></video>
+              <canvas id="canvas" class="canvas" aria-hidden="true"></canvas>
+              <p id="cam-status" class="cam-status">Camera starting…</p>
+            </div>
+            <div class="output-side">
+              <div class="try-controls try-controls-inline">
+                <label class="label-lang">Show result in:</label>
+                <select id="lang" class="select-lang" aria-label="Output language">
+                  <option value="en">English</option>
+                  <option value="hi">हिंदी (Hindi)</option>
+                  <option value="mr">मराठी (Marathi)</option>
+                </select>
+                <button type="button" id="btn-tts" class="btn btn-tts" aria-label="Speak current word">Speak word</button>
+              </div>
+              <div class="output-wrap">
+                <label for="output-box" class="output-label">Predicted sign</label>
+                <div id="output-box" class="output-box" role="status" aria-live="polite">
+                  <span id="output-text" class="output-text">—</span>
+                  <span id="output-confidence" class="output-confidence" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="sentence-wrap">
+                <label class="output-label">Your sentence</label>
+                <div id="sentence-box" class="sentence-box" role="status" aria-live="polite">—</div>
+                <div class="sentence-actions">
+                  <button type="button" id="btn-form-sentence" class="btn btn-form">Form sentence</button>
+                  <button type="button" id="btn-speak-sentence" class="btn btn-tts">Speak sentence</button>
+                  <button type="button" id="btn-clear-sentence" class="btn btn-clear">Clear</button>
+                </div>
+              </div>
+              <button type="button" id="btn-stop" class="btn btn-stop">Stop camera</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>SignBridge — for the Deaf and Hard of Hearing. Use with 1 or 2 hands. Accessible design for colour-blind users.</p>
+    </div>
+  </footer>
+
+  <script src="/js/translations.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
